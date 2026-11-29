@@ -1,0 +1,63 @@
+% Exercise 4.12
+\begin{itemize}
+    \item[(a)] From
+        \[
+            \widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x) 
+                = \frac{\exp{(\hat{\beta}_0 + \hat{\beta}_1x)}}
+                {1 + \exp{(\hat{\beta}_0 + \hat{\beta}_1x)}},
+        \]
+        we have
+        \[
+            \frac{\widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x)}
+                {1 - \widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x)}
+                = \exp{(\hat{\beta}_0 + \hat{\beta}_1x)},
+        \]
+        and taking the logarithm of both sides, we arrive at
+        \[
+            \log{\Biggl(\frac{\widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x)}
+                {1 - \widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x)}\Biggr)}
+                = \hat{\beta}_0 + \hat{\beta}_1x,
+        \]
+        which gives the log odds of \verb|orange| versus \verb|apple| in our model.
+    \item[(b)] From
+        \begin{equation*}
+            \begin{split}
+                \widehat{\text{Pr}}(Y = \texttt{orange} &\vert X = x) = \\ 
+                &\frac{\exp{(\hat{\alpha}_{\texttt{orange}0} + \hat{\alpha}_{\texttt{orange}1}x)}}
+                {\exp{(\hat{\alpha}_{\texttt{orange}0} + \hat{\alpha}_{\texttt{orange}1}x)}
+                + {\exp{(\hat{\alpha}_{\texttt{apple}0} + \hat{\alpha}_{\texttt{apple}1}x)}}},
+            \end{split}
+        \end{equation*}
+        we let $p(x) = \widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x)$, 
+        $a_0 = \hat{\alpha}_{\texttt{orange}0}$, $a_1 = \hat{\alpha}_{\texttt{orange}1}$,
+        $b_0 = \hat{\alpha}_{\texttt{apple}0}$, and $b_1 = \hat{\alpha}_{\texttt{apple}1}$,
+        so that we have
+        \begin{equation*}
+            \begin{split}
+                p(x) &= \frac{e^{a_0 + a_1x}}{e^{a_0 + a_1x} + e^{b_0 + b_1x}} \\
+                \Leftrightarrow (e^{a_0 + a_1x} + e^{b_0 + b_1x})p(x) &= e^{a_0 + a_1x} \\
+                \Leftrightarrow e^{a_0 + a_1x}p(x) + e^{b_0 + b_1x}p(x) &= e^{a_0 + a_1x} \\
+                \Leftrightarrow e^{b_0 + b_1x}p(x) &= e^{a_0 + a_1x}(1 - p(x)) \\
+                \Leftrightarrow \frac{e^{b_0 + b_1x}p(x)}{1 - p(x)} &= e^{a_0 + a_1x} \\
+                \Leftrightarrow \frac{p(x)}{1 - p(x)} &= \frac{e^{a_0 + a_1x}}{e^{b_0 + b_1x}} \\
+                \Leftrightarrow \log{\Biggl(\frac{p(x)}{1 - p(x)}\Biggr)} 
+                &= \log{\Biggl(\frac{e^{a_0 + a_1x}}{e^{b_0 + b_1x}}\Biggr)} \\
+                &= \log{e^{a_0 + a_1x}} - \log{e^{b_0 + b_1x}} \\
+                &= a_0 + a_1x - b_0 - b_1x \\
+                &= (a_0 - b_0) + (a_1 - b_1)x,
+            \end{split}
+        \end{equation*}
+        so that the log odds of \verb|orange| versus \verb|apple| in their model is 
+        given by
+        \begin{equation*}
+            \begin{split}
+                &\log{\Biggl(\frac{\widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x)}
+                    {1 - \widehat{\text{Pr}}(Y = \texttt{orange} \vert X = x)}\Biggr)} \\
+                =\,&(\hat{\alpha}_{\texttt{orange}0} - \hat{\alpha}_{\texttt{apple}0}) 
+                    + (\hat{\alpha}_{\texttt{orange}1} - \hat{\alpha}_{\texttt{apple}1})x.
+            \end{split}
+        \end{equation*}
+    \item[(c)]
+    \item[(d)]
+    \item[(e)]
+\end{itemize}
