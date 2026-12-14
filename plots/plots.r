@@ -20,3 +20,6 @@ source("ch03/ex3_14_b.r")
 source("ch03/ex3_14_g.r")
 source("ch03/ex3_15_a.r")
 source("ch03/ex3_15_c.r")
+
+source("ch04/ex4_13_a_i.r")
+source("ch04/ex4_13_a_ii.r")
