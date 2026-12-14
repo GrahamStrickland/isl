@@ -57,7 +57,46 @@
                     + (\hat{\alpha}_{\texttt{orange}1} - \hat{\alpha}_{\texttt{apple}1})x.
             \end{split}
         \end{equation*}
-    \item[(c)]
-    \item[(d)]
-    \item[(e)]
+    \item[(c)] Given that the two models are fit to the same data, we know from Section 4.3.5
+        that the log odds between any pair of classes will be the same, so that we have
+        \[
+            \hat{\beta}_0 + \hat{\beta}_1x 
+            = (\hat{\alpha}_{\texttt{orange}0} - \hat{\alpha}_{\texttt{apple}0}) 
+            + (\hat{\alpha}_{\texttt{orange}1} - \hat{\alpha}_{\texttt{apple}1})x.
+        \]
+        Thus we have
+        \[
+            \hat{\beta}_0 = \hat{\alpha}_{\texttt{orange}0} - \hat{\alpha}_{\texttt{apple}0}
+        \]
+        and
+        \[
+            \hat{\beta}_1 = \hat{\alpha}_{\texttt{orange}1} - \hat{\alpha}_{\texttt{apple}1}.
+        \]
+        Since we are given $\hat{\beta}_0 = 2$ and $\hat{\beta}_1 = -1$, we have
+        \[
+            \hat{\alpha}_{\texttt{orange}0} - \hat{\alpha}_{\texttt{apple}0} = 2
+        \]
+        and
+        \[
+            \hat{\alpha}_{\texttt{orange}1} - \hat{\alpha}_{\texttt{apple}1} = -1.
+        \]
+    \item[(d)] From (c), we know that, in this case,
+        \begin{equation*}
+            \begin{split}
+                \hat{\beta}_0 &= \hat{\alpha}_{\texttt{orange}0} - \hat{\alpha}_{\texttt{apple}0} \\
+                              &= 1.2 - 3 \\
+                              &= -2.8
+            \end{split}
+        \end{equation*}
+        and
+        \begin{equation*}
+            \begin{split}
+                \hat{\beta}_1 &= \hat{\alpha}_{\texttt{orange}1} - \hat{\alpha}_{\texttt{apple}1} \\
+                              &= -2 - 0.6 \\
+                              &= -2.6.
+            \end{split}
+        \end{equation*}
+    \item[(e)] We expect the predicted class labels from our model to agree with those from our
+        friend's model every time, since the fitted values (the predictions) of the two codings
+        remain the same in either coding.
 \end{itemize}
