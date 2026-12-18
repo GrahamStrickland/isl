@@ -177,7 +177,22 @@ qda.class Down Up
 > mean(qda.class == Direction.2009_2010)
 [1] 0.4326923
         \end{lstlisting}
-    \item[(g)] 
+    \item[(g)] For KNN with $k = 1$, we have the following:
+        \begin{lstlisting}
+> library(class)
+> train.X <- as.matrix(Lag2[train])
+> test.X <- as.matrix(Lag2[!train])
+> train.Direction <- Direction[train]
+> set.seed(1)
+> knn.pred <- knn(train.X, test.X, train.Direction, k = 1)
+> table(knn.pred, Direction.2009_2010)
+        Direction.2009_2010
+knn.pred Down Up
+    Down   21 30
+    Up     22 31
+> mean(knn.pred == Direction.2009_2010)
+[1] 0.5
+        \end{lstlisting}
     \item[(h)] For naive Bayes, we have the following:
         \begin{lstlisting}
 > library(e1071)
@@ -192,6 +207,8 @@ nb.class Down Up
 > mean(nb.class == Direction.2009_2010)
 [1] 0.5865385
         \end{lstlisting}
-    \item[(i)]
-    \item[(j)]
+    \item[(i)] It would appear that LDA provides the best results on this data, 
+        since it has the highest fraction of weeks for which the prediction
+        was correct, given by 62.5\%.
+    \item[(j)] 
 \end{itemize}
